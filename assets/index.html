@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Spirit CS Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'phw-bg': '#0f0e19','phw-elev':'#151327','phw-card':'#201d3a','phw-border':'#3c365b',
+            'phw-primary':'#a890fe','phw-secondary':'#7b68c0',
+            'phw-text-primary':'#f0ebff','phw-text-secondary':'#bcb3e6',
+            'risk-low':'#34d399','risk-medium':'#f59e0b','risk-high':'#ef4444'
+          },
+          fontFamily: {
+            serif: ['"EB Garamond"','serif'],
+            sans: ['Inter','ui-sans-serif','system-ui','Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol']
+          },
+          boxShadow: { ios:'0 8px 24px rgba(0,0,0,0.35)', soft:'0 6px 18px rgba(0,0,0,0.25)' },
+          screens: { iphone:'360px', ipad:'768px' },
+          spacing: { 'safe-top':'env(safe-area-inset-top)', 'safe-bottom':'env(safe-area-inset-bottom)' }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=EB+Garamond:wght@400;600;700&display=swap">
+  <script>window.FontAwesomeConfig={autoReplaceSvg:'nest'};</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;background:#0f0e19;color:#f0ebff}
+    ::-webkit-scrollbar{display:none} html,body{-ms-overflow-style:none;scrollbar-width:none}
+    .safe-header{padding-top:max(.5rem,env(safe-area-inset-top))} .safe-footer{padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+    .slide-in{transform:translateX(0)!important}
+    #app-container{max-width:min(100%,900px)}
+    @media (min-width:768px){.ipad-rounded{border-radius:16px}}
+    video{object-fit:cover}
+  </style>
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Spirit CS Home","short_name":"SCH","display":"standalone","background_color":"#0f0e19","theme_color":"#0f0e19"}'>
+</head>
+<body class="bg-phw-bg text-phw-text-primary">
+<div id="app-container" class="relative min-h-screen w-full mx-auto overflow-x-hidden">
+  <aside id="hamburger-menu" class="fixed top-0 left-0 z-50 h-screen w-[86%] max-w-sm bg-phw-card border-r border-phw-border transform -translate-x-full transition-transform duration-300 ease-in-out shadow-ios flex flex-col">
+    <div class="flex items-center justify-between px-4 pt-safe-top pb-3 border-b border-phw-border">
+      <h2 class="text-xl font-serif text-phw-primary">Menu</h2>
+      <button id="menu-close-btn" class="w-10 h-10 rounded-full bg-phw-elev border border-phw-border flex items-center justify-center text-phw-text-primary hover:text-phw-primary" aria-label="Close menu">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <div class="p-4 overflow-y-auto">
+      <nav id="menu-nav" class="flex flex-col space-y-2">
+        <button data-target="spirits-guide-section" class="menu-link flex items-center gap-3 text-left px-3 py-3 rounded-lg bg-phw-elev hover:bg-phw-card border border-transparent hover:border-phw-border">
+          <i class="fa-solid fa-book-skull w-5 text-center"></i><span>Spirits Guide</span>
+        </button>
+        <button data-target="report-sighting-section" class="menu-link flex items-center gap-3 text-left px-3 py-3 rounded-lg bg-phw-elev hover:bg-phw-card border border-transparent hover:border-phw-border">
+          <i class="fa-solid fa-file-pen w-5 text-center"></i><span>Report Sighting</span>
+        </button>
+        <button data-target="camera-section" class="menu-link flex items-center gap-3 text-left px-3 py-3 rounded-lg bg-phw-elev hover:bg-phw-card border border-transparent hover:border-phw-border">
+          <i class="fa-solid fa-camera-retro w-5 text-center"></i><span>Camera (Green Filter)</span>
+        </button>
+        <button data-target="submit-agency-section" class="menu-link flex items-center gap-3 text-left px-3 py-3 rounded-lg bg-phw-elev hover:bg-phw-card border border-transparent hover:border-phw-border">
+          <i class="fa-solid fa-paper-plane w-5 text-center"></i><span>Submit to Agency</span>
+        </button>
+      </nav>
+      <div class="mt-6 border-t border-phw-border pt-4">
+        <nav class="flex flex-col space-y-2">
+          <button data-target="settings-section" class="menu-link flex items-center gap-3 text-left px-3 py-3 rounded-lg bg-transparent hover:bg-phw-elev">
+            <i class="fa-solid fa-gear w-5 text-center"></i><span>Settings</span>
+          </button>
+          <button data-target="help-section" class="menu-link flex items-center gap-3 text-left px-3 py-3 rounded-lg bg-transparent hover:bg-phw-elev">
+            <i class="fa-solid fa-circle-question w-5 text-center"></i><span>Help</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+    <div class="safe-footer"></div>
+  </aside>
+
+  <div id="menu-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-[2px] z-40 hidden"></div>
+
+  <div id="main-content" class="transition-transform duration-300 ease-in-out">
+    <header id="header" class="sticky top-0 z-30 bg-phw-bg/80 backdrop-blur-md safe-header px-3 py-3 flex items-center justify-between border-b border-phw-border">
+      <div class="flex items-center gap-2">
+        <button id="menu-toggle-btn" class="w-10 h-10 rounded-full bg-phw-elev border border-phw-border flex items-center justify-center text-phw-text-primary hover:text-phw-primary" aria-label="Open menu">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <h1 class="text-[17px] sm:text-lg font-serif text-phw-text-primary">Spirit CS Home</h1>
+      </div>
+      <div class="flex items-center gap-2"></div>
+    </header>
+
+    <main id="views" class="px-3 sm:px-4 pb-[6.5rem] sm:pb-28 space-y-10">
+      <section id="spirits-guide-section" data-view class="block">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-serif text-center text-phw-primary mb-4 sm:mb-6">Spirits Guide</h2>
+          <div class="mb-4 sm:mb-6 space-y-3 sm:space-y-4">
+            <div class="relative">
+              <input id="guide-search" type="text" placeholder="Search for an entity..."
+                     class="w-full bg-phw-card border border-phw-border rounded-xl px-11 py-3 text-[15px] placeholder-phw-text-secondary focus:ring-2 focus:ring-phw-primary outline-none ipad-rounded shadow-soft">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-phw-text-secondary"></i>
+            </div>
+            <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2 text-sm">
+              <select id="filter-type" class="bg-phw-card border border-phw-border px-3 py-2 rounded-lg">
+                <option value="">All Types</option>
+                <option>Auditory Presence</option><option>Domestic Guardian</option><option>Liminal Sentinel</option>
+                <option>Reflective Entity</option><option>Kinetic Residue</option><option>Protective Shade</option>
+                <option>Diminisher</option><option>Signal Maker</option><option>Corrosion Spirit</option><option>Hidden Colonist</option>
+              </select>
+              <select id="filter-risk" class="bg-phw-card border border-phw-border px-3 py-2 rounded-lg">
+                <option value="">All Risks</option><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option>
+              </select>
+              <button id="filters-clear" class="bg-phw-elev border border-phw-border px-3 py-2 rounded-lg hover:border-phw-primary">Clear Filters</button>
+            </div>
+          </div>
+          <div id="spirit-cards-container" class="space-y-3 sm:space-y-4"></div>
+        </div>
+      </section>
+
+      <section id="report-sighting-section" data-view class="hidden">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-serif text-center text-phw-primary mb-4 sm:mb-6">Report Sighting</h2>
+          <form id="report-form" class="space-y-4 bg-phw-card border border-phw-border rounded-2xl p-4 sm:p-5 ipad-rounded shadow-ios">
+            <div>
+              <label class="block text-sm mb-1">Title <span class="text-risk-high">*</span></label>
+              <input id="report-title" type="text" required class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5 focus:ring-2 focus:ring-phw-primary focus:outline-none">
+              <p id="err-title" class="text-risk-high text-xs mt-1 hidden">Title is required.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm mb-1">Entity Type</label>
+                <select id="report-entity" class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5"></select>
+              </div>
+              <div>
+                <label class="block text-sm mb-1">Risk Level</label>
+                <select id="report-risk" class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5">
+                  <option>Low</option><option>Medium</option><option>High</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm mb-1">Date & Time</label>
+                <input id="report-datetime" type="datetime-local" class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5">
+              </div>
+              <div>
+                <label class="block text-sm mb-1">Location in House</label>
+                <input id="report-location" type="text" placeholder="Kitchen, basement, hallway..." class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5">
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm mb-1">Description <span class="text-risk-high">*</span></label>
+              <textarea id="report-description" rows="4" minlength="20" required class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5 focus:ring-2 focus:ring-phw-primary focus:outline-none" placeholder="Describe what happened..."></textarea>
+              <p id="err-description" class="text-risk-high text-xs mt-1 hidden">Description must be at least 20 characters.</p>
+            </div>
+            <div>
+              <label class="block text-sm mb-2">Signs Observed</label>
+              <div id="report-signs" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div>
+              <label class="block text-sm mb-2">Attach Photo</label>
+              <input id="report-photo" type="file" accept="image/*" capture="environment" class="w-full text-phw-text-secondary">
+              <div id="photo-preview" class="mt-3"></div>
+            </div>
+            <div class="flex items-start gap-2">
+              <input id="report-consent" type="checkbox" class="mt-1">
+              <label for="report-consent" class="text-sm">I confirm this report is true to the best of my knowledge.</label>
+            </div>
+            <p id="err-consent" class="text-risk-high text-xs mt-1 hidden">Please confirm the statement above.</p>
+            <div class="flex gap-2">
+              <button type="button" id="save-draft-btn" class="flex-1 bg-phw-elev border border-phw-border hover:border-phw-primary rounded-lg py-2.5">Save Draft</button>
+              <button type="submit" id="submit-report-btn" class="flex-1 bg-phw-primary text-phw-bg rounded-lg py-2.5 hover:bg-phw-secondary transition">Submit</button>
+            </div>
+          </form>
+          <div id="report-success" class="hidden mt-4 p-4 rounded-xl border border-phw-border bg-phw-card ipad-rounded">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-circle-check text-risk-low"></i>
+              <div><p class="font-semibold">Report submitted!</p><p class="text-sm text-phw-text-secondary">ID: <span id="report-id"></span></p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="camera-section" data-view class="hidden">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-serif text-center text-phw-primary mb-4 sm:mb-6">Camera (Green Filter)</h2>
+          <div class="bg-phw-card border border-phw-border rounded-2xl p-4 sm:p-5 ipad-rounded shadow-ios space-y-4">
+            <div class="w-full rounded-xl overflow-hidden bg-black shadow-soft">
+              <div class="relative w-full" style="aspect-ratio:16/9;">
+                <video id="camera-video" autoplay playsinline class="absolute inset-0 w-full h-full"></video>
+                <div class="absolute inset-0 pointer-events-none" style="background:rgba(0,255,0,0.14);mix-blend:screen;"></div>
+                <canvas id="camera-canvas" class="hidden"></canvas>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button id="camera-start" class="col-span-1 bg-phw-primary text-phw-bg rounded-lg py-2.5 hover:bg-phw-secondary">Start</button>
+              <button id="camera-capture" disabled class="col-span-1 bg-phw-elev border border-phw-border rounded-lg py-2.5 hover:border-phw-primary">Capture</button>
+              <button id="camera-stop" disabled class="col-span-1 bg-phw-elev border border-phw-border rounded-lg py-2.5 hover:border-phw-primary">Stop</button>
+            </div>
+            <div id="camera-preview" class="space-y-3 hidden">
+              <img id="captured-image" alt="Captured" class="w-full rounded-lg border border-phw-border"/>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="retake-photo" class="bg-phw-elev border border-phw-border rounded-lg py-2.5 hover:border-phw-primary">Retake</button>
+                <button id="save-photo" class="bg-phw-primary text-phw-bg rounded-lg py-2.5 hover:bg-phw-secondary">Save</button>
+                <button id="attach-to-report" class="bg-phw-elev border border-phw-border rounded-lg py-2.5 hover:border-phw-primary">Attach</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="submit-agency-section" data-view class="hidden">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-serif text-center text-phw-primary mb-4 sm:mb-6">Submit to Agency</h2>
+          <div class="bg-phw-card border border-phw-border rounded-2xl p-4 sm:p-5 ipad-rounded shadow-ios space-y-4">
+            <div>
+              <label class="block text-sm mb-1">Endpoint URL</label>
+              <input id="agency-endpoint" type="url" placeholder="https://agency.example.com/api/reports" class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5">
+              <p class="text-xs text-phw-text-secondary mt-1">Configure in Settings; you can override here.</p>
+            </div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Unsent Reports</h3>
+              <button id="refresh-unsent" class="text-sm px-3 py-2 rounded bg-phw-elev border border-phw-border hover:border-phw-primary">Refresh</button>
+            </div>
+            <div id="unsent-list" class="space-y-3 max-h-80 overflow-auto"></div>
+            <div class="text-xs text-phw-text-secondary">Only selected data and attached media will be transmitted.</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="submit-selected" class="bg-phw-primary text-phw-bg rounded-lg py-2.5 hover:bg-phw-secondary">Submit Selected</button>
+              <button id="mark-sent" class="bg-phw-elev border border-phw-border rounded-lg py-2.5 hover:border-phw-primary">Mark as Sent (offline)</button>
+            </div>
+            <div id="submit-log" class="text-xs text-phw-text-secondary space-y-1 max-h-40 overflow-auto"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings-section" data-view class="hidden">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-serif text-center text-phw-primary mb-4 sm:mb-6">Settings</h2>
+          <div class="bg-phw-card border border-phw-border rounded-2xl p-4 sm:p-5 ipad-rounded shadow-ios space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-sm mb-1">Name (optional)</label>
+                <input id="user-name" type="text" class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5"></div>
+              <div><label class="block text-sm mb-1">Email (optional)</label>
+                <input id="user-email" type="email" class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5"></div>
+            </div>
+            <div>
+              <label class="block text-sm mb-1">Agency Endpoint URL</label>
+              <input id="settings-endpoint" type="url" placeholder="https://agency.example.com/api/reports" class="w-full bg-phw-elev border border-phw-border rounded-lg py-2.5 px-3.5">
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Theme</span>
+              <div class="flex gap-2">
+                <button id="theme-dark" class="px-3 py-2 rounded bg-phw-primary text-phw-bg">Dark</button>
+                <button id="theme-light" class="px-3 py-2 rounded bg-phw-elev border border-phw-border">Light</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span>Haptics</span>
+              <label class="inline-flex items-center cursor-pointer">
+                <input id="haptics-toggle" type="checkbox" class="sr-only peer">
+                <div class="w-11 h-6 bg-gray-500 rounded-full peer-checked:bg-phw-primary relative transition-colors">
+                  <div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition-all peer-checked:left-5"></div>
+                </div>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="export-data" class="bg-phw-elev border border-phw-border rounded-lg py-2.5 hover:border-phw-primary">Export Data (JSON)</button>
+              <button id="clear-data" class="bg-risk-high/20 text-risk-high border border-risk-high/40 rounded-lg py-2.5 hover:bg-risk-high/30">Clear Local Data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="help-section" data-view class="hidden">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-serif text-center text-phw-primary mb-4 sm:mb-6">Help</h2>
+          <div class="bg-phw-card border border-phw-border rounded-2xl p-4 sm:p-5 ipad-rounded shadow-ios space-y-4">
+            <div>
+              <h3 class="font-semibold mb-2">Quick Start</h3>
+              <ol class="list-decimal list-inside text-phw-text-secondary space-y-1">
+                <li>Browse Spirits Guide to learn typical signs.</li>
+                <li>Use Report Sighting to log events and attach photos.</li>
+                <li>Open Camera for a green-tinted live preview and capture.</li>
+                <li>Submit your reports to the agency when ready.</li>
+              </ol>
+            </div>
+            <div>
+              <h3 class="font-semibold mb-2">Safety Disclaimer</h3>
+              <p class="text-phw-text-secondary">Do not endanger yourself. If you feel at risk, leave the area and contact local emergency services.</p>
+            </div>
+            <div>
+              <h3 class="font-semibold mb-2">Contact</h3>
+              <p class="text-phw-text-secondary">For agency support, email: support@agency.example.com</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button id="add-report-fab" class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-40 w-14 h-14 sm:w-16 sm:h-16 bg-phw-primary rounded-2xl shadow-ios flex items-center justify-center text-phw-bg text-2xl sm:text-3xl hover:bg-phw-secondary transition-colors" aria-label="Add report">
+    <i class="fa-solid fa-plus"></i>
+  </button>
+</div>
+
+<script>
+  const haptic=()=>{try{const e=JSON.parse(localStorage.getItem('phw:prefs'))?.haptics;if(e&&'vibrate'in navigator)navigator.vibrate(10)}catch{}};
+  const SPIRITS=[{id:'whisperer',name:'The Whisperer',type:'Auditory Presence',risk:'Low',signs:['Faint names in drafts','Clock ticks out of rhythm'],locations:['Hallways','Stairwells'],response:'Calm acknowledgment; log times.'},{id:'hearthbound',name:'Hearthbound',type:'Domestic Guardian',risk:'Low',signs:['Warm spots','Soot patterns','Steadying of loose objects'],locations:['Kitchen','Fireplace'],response:'Keep area tidy; offer candlelight.'},{id:'threshold-watcher',name:'Threshold Watcher',type:'Liminal Sentinel',risk:'Medium',signs:['Keys mislaid near doors','Cold at thresholds'],locations:['Entryways','Porches'],response:'Salt line maintenance; polite greeting.'},{id:'mirrorling',name:'Mirrorling',type:'Reflective Entity',risk:'Medium',signs:['Delayed reflections','Fog writing'],locations:['Bathrooms','Vanity mirrors'],response:'Cover mirrors at night; avoid eye contact.'},{id:'floorboard-walker',name:'Floorboard Walker',type:'Kinetic Residue',risk:'Low',signs:['Steps without weight','Boards creak in patterns'],locations:['Corridors','Attics'],response:'Record patterns; do not follow.'},{id:'nursery-shade',name:'Nursery Shade',type:'Protective Shade',risk:'Low',signs:['Toys moved gently','Lullaby hums'],locations:['Nursery','Children’s rooms'],response:'Speak kindly; set clear boundaries.'},{id:'cellar-gloom',name:'Cellar Gloom',type:'Diminisher',risk:'High',signs:['Drained batteries','Sour smell','Mold blooms'],locations:['Basements','Utility rooms'],response:'Avoid prolonged stays; carry fresh light.'},{id:'window-taper',name:'Window Taper',type:'Signal Maker',risk:'Medium',signs:['Flickers at panes','Tapping in code'],locations:['Windows','Sunrooms'],response:'Do not respond to tapping; close curtains.'},{id:'rust-whisper',name:'Rust Whisper',type:'Corrosion Spirit',risk:'Medium',signs:['Sudden rust','Damp breath','Tool decay'],locations:['Garages','Sheds'],response:'Dehumidify; oil metal; no provocation.'},{id:'the-nested',name:'The Nested',type:'Hidden Colonist',risk:'High',signs:['Layered whispers','Objects nesting inside others'],locations:['Closets','Crawlspaces'],response:'Do not rearrange nests; seek professional help.'}];
+
+  const DB_NAME='phw-db',DB_VER=1;let db;
+  function openDB(){return new Promise((r,j)=>{const o=indexedDB.open(DB_NAME,DB_VER);o.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('reports')){const s=d.createObjectStore('reports',{keyPath:'id'});s.createIndex('status','status',{unique:!1})}if(!d.objectStoreNames.contains('gallery'))d.createObjectStore('gallery',{keyPath:'id'})};o.onsuccess=()=>{db=o.result,r(db)};o.onerror=()=>j(o.error)})}
+  const idbAdd=(s,d)=>new Promise((r,j)=>{const t=db.transaction(s,'readwrite');t.objectStore(s).add(d).onsuccess=r;t.onerror=()=>j(t.error)}),
+        idbPut=(s,d)=>new Promise((r,j)=>{const t=db.transaction(s,'readwrite');t.objectStore(s).put(d).onsuccess=r;t.onerror=()=>j(t.error)}),
+        idbGetAll=s=>new Promise((r,j)=>{const t=db.transaction(s,'readonly'),q=t.objectStore(s).getAll();q.onsuccess=()=>r(q.result||[]);q.onerror=()=>j(q.error)});
+
+  const menuToggleBtn=document.getElementById('menu-toggle-btn'),
+        menuCloseBtn=document.getElementById('menu-close-btn'),
+        hamburgerMenu=document.getElementById('hamburger-menu'),
+        menuOverlay=document.getElementById('menu-overlay'),
+        mainContent=document.getElementById('main-content'),
+        menuLinks=document.querySelectorAll('.menu-link');
+
+  function openMenu(){hamburgerMenu.classList.add('slide-in');hamburgerMenu.classList.remove('-translate-x-full');menuOverlay.classList.remove('hidden');mainContent.classList.add('translate-x-12','sm:translate-x-16')}
+  function closeMenu(){hamburgerMenu.classList.remove('slide-in');hamburgerMenu.classList.add('-translate-x-full');menuOverlay.classList.add('hidden');mainContent.classList.remove('translate-x-12','sm:translate-x-16')}
+  function toggleMenu(){const o=hamburgerMenu.classList.contains('slide-in');o?closeMenu():openMenu()}
+
+  menuToggleBtn.addEventListener('click',()=>{toggleMenu();haptic()});
+  menuCloseBtn.addEventListener('click',()=>{closeMenu();haptic()});
+  menuOverlay.addEventListener('click',()=>{closeMenu();haptic()});
+  menuLinks.forEach(b=>b.addEventListener('click',e=>{const t=e.currentTarget.getAttribute('data-target');showView(t);closeMenu();haptic()}));
+
+  function showView(id){document.querySelectorAll('[data-view]').forEach(v=>v.classList.add('hidden'));const el=document.getElementById(id);if(el)el.classList.remove('hidden');if(id==='submit-agency-section')refreshUnsent()}
+
+  document.getElementById('add-report-fab').addEventListener('click',()=>{showView('report-sighting-section');closeMenu();haptic()});
+
+  const spiritContainer=document.getElementById('spirit-cards-container');
+  function riskBadge(r){const m={Low:{bg:'bg-risk-low/20',text:'text-risk-low',icon:'fa-shield-halved',label:'Low Risk'},Medium:{bg:'bg-risk-medium/20',text:'text-risk-medium',icon:'fa-triangle-exclamation',label:'Medium Risk'},High:{bg:'bg-risk-high/20',text:'text-risk-high',icon:'fa-skull-crossbones',label:'High Risk'}};const a=m[r]||m.Low;return `<div class="flex items-center space-x-2 text-xs sm:text-sm ${a.bg} ${a.text} px-2 py-1 rounded-full"><i class="fa-solid ${a.icon}"></i><span>${a.label}</span></div>`}
+  function spiritCard(s){return `<div class="bg-phw-card border border-phw-border rounded-xl p-4 hover:border-phw-primary transition shadow-soft"><div class="flex justify-between items-start mb-2"><div class="pr-3"><h3 class="text-lg sm:text-xl font-serif text-phw-primary">${s.name}</h3><p class="text-xs sm:text-sm text-phw-text-secondary">Type: ${s.type}</p></div>${riskBadge(s.risk)}</div><div class="space-y-2 text-sm"><p><strong class="font-medium text-phw-text-primary">Signs:</strong> ${s.signs.join(', ')}.</p><p><strong class="font-medium text-phw-text-primary">Locations:</strong> ${s.locations.join(', ')}.</p><p><strong class="font-medium text-phw-text-primary">Response:</strong> ${s.response}</p></div></div>`}
+  function renderSpirits(list){spiritContainer.innerHTML=list.map(spiritCard).join('')} renderSpirits(SPIRITS);
+
+  const guideSearch=document.getElementById('guide-search'),
+        filterType=document.getElementById('filter-type'),
+        filterRisk=document.getElementById('filter-risk'),
+        filtersClear=document.getElementById('filters-clear');
+  function applyGuideFilters(){const q=guideSearch.value.trim().toLowerCase(),t=filterType.value,r=filterRisk.value;const filtered=SPIRITS.filter(s=>{const mq=!q||[s.name,s.type,s.response,...s.signs,...s.locations].join(' ').toLowerCase().includes(q);const mt=!t||s.type===t;const mr=!r||s.risk===r;return mq&&mt&&mr});renderSpirits(filtered)}
+  [guideSearch,filterType,filterRisk].forEach(el=>el.addEventListener('input',applyGuideFilters));
+  filtersClear.addEventListener('click',()=>{guideSearch.value='';filterType.value='';filterRisk.value='';renderSpirits(SPIRITS);haptic()});
+
+  const entitySelect=document.getElementById('report-entity');
+  function populateEntities(){entitySelect.innerHTML='';entitySelect.insertAdjacentHTML('beforeend',`<option value="Unknown">Unknown</option>`);SPIRITS.forEach(s=>entitySelect.insertAdjacentHTML('beforeend',`<option>${s.name}</option>`))}
+  populateEntities();
+
+  const reportSigns=document.getElementById('report-signs');
+  function renderSignsFor(entityName){reportSigns.innerHTML='';let signs=[];const s=SPIRITS.find(x=>x.name===entityName);signs=s?s.signs:['Cold spots','Electrical interference','Object displacement','Unusual sounds','Shadows','Odor anomalies'];signs.forEach(sig=>{const id='sign-'+sig.toLowerCase().replace(/[^a-z0-9]+/g,'-');reportSigns.insertAdjacentHTML('beforeend',`<label for="${id}" class="inline-flex items-center gap-2 bg-phw-elev border border-phw-border rounded-full px-3 py-1.5"><input id="${id}" type="checkbox" value="${sig}" class="accent-phw-primary"> <span class="text-sm">${sig}</span></label>`)})}
+  entitySelect.addEventListener('change',()=>renderSignsFor(entitySelect.value)); renderSignsFor('Unknown');
+
+  const dtInput=document.getElementById('report-datetime');
+  function setNow(){const n=new Date(),p=n=>String(n).padStart(2,'0');dtInput.value=`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}T${p(n.getHours())}:${p(n.getMinutes())}`} setNow();
+
+  const photoInput=document.getElementById('report-photo'),photoPreview=document.getElementById('photo-preview');let photoBlob=null;
+  photoInput.addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file){photoPreview.innerHTML='';photoBlob=null;return}const imgURL=URL.createObjectURL(file);const img=new Image();img.onload=()=>{const maxW=1280,scale=Math.min(1,maxW/img.width),w=Math.round(img.width*scale),h=Math.round(img.height*scale);const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.drawImage(img,0,0,w,h);c.toBlob(b=>{photoBlob=b;const previewURL=URL.createObjectURL(b);photoPreview.innerHTML=`<img src="${previewURL}" class="w-full rounded-xl border border-phw-border" alt="Attachment preview">`;URL.revokeObjectURL(imgURL)},'image/jpeg',0.82)};img.onerror=()=>{photoPreview.innerHTML='<p class="text-risk-high text-sm">Failed to read image.</p>'};img.src=imgURL});
+
+  const reportForm=document.getElementById('report-form'),errTitle=document.getElementById('err-title'),errDesc=document.getElementById('err-description'),errConsent=document.getElementById('err-consent'),reportSuccess=document.getElementById('report-success'),reportIdSpan=document.getElementById('report-id');
+  function validateReport(){const title=document.getElementById('report-title').value.trim(),desc=document.getElementById('report-description').value.trim(),consent=document.getElementById('report-consent').checked;errTitle.classList.toggle('hidden',!!title);errDesc.classList.toggle('hidden',desc.length>=20);errConsent.classList.toggle('hidden',consent);return !!title&&desc.length>=20&&consent}
+  function collectReport(status='Ready'){const title=document.getElementById('report-title').value.trim(),entity=document.getElementById('report-entity').value,risk=document.getElementById('report-risk').value,datetime=document.getElementById('report-datetime').value,location=document.getElementById('report-location').value.trim(),description=document.getElementById('report-description').value.trim(),signs=Array.from(reportSigns.querySelectorAll('input[type="checkbox"]:checked')).map(i=>i.value),id='rpt_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);return {id,title,entity,risk,datetime,location,description,signs,status,photo:null,createdAt:new Date().toISOString()}}
+  async function attachPhotoToReportObj(report,blob){if(!blob)return report;const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});report.photo={mime:'image/jpeg',data:b64};return report}
+  document.getElementById('save-draft-btn').addEventListener('click',async()=>{const rpt=collectReport('Draft');await attachPhotoToReportObj(rpt,photoBlob);await openDB();await idbAdd('reports',rpt).catch(async()=>{await idbPut('reports',rpt)});showToast('Draft saved.');haptic()});
+  reportForm.addEventListener('submit',async e=>{e.preventDefault();if(!validateReport()){showToast('Please fix validation errors.',true);return}let rpt=collectReport('Ready');await attachPhotoToReportObj(rpt,photoBlob);await openDB();await idbAdd('reports',rpt).catch(async()=>{await idbPut('reports',rpt)});reportSuccess.classList.remove('hidden');reportIdSpan.textContent=rpt.id;showToast('Report submitted locally. Send it via "Submit to Agency".');reportForm.reset();photoBlob=null;photoPreview.innerHTML='';renderSignsFor('Unknown');setNow();haptic()});
+
+  const camStart=document.getElementById('camera-start'),camStop=document.getElementById('camera-stop'),camCapture=document.getElementById('camera-capture'),camVideo=document.getElementById('camera-video'),camCanvas=document.getElementById('camera-canvas'),camPreviewWrap=document.getElementById('camera-preview'),capturedImg=document.getElementById('captured-image'),retakeBtn=document.getElementById('retake-photo'),savePhotoBtn=document.getElementById('save-photo'),attachToReportBtn=document.getElementById('attach-to-report');let mediaStream=null,lastCapturedBlob=null;
+  async function startCamera(){try{mediaStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});camVideo.srcObject=mediaStream;camCapture.disabled=false;camStop.disabled=false;showToast('Camera started.')}catch{showToast('Camera access denied or unavailable.',true)}}
+  function stopCamera(){if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null}camCapture.disabled=true;camStop.disabled=true}
+  function capturePhoto(){const vw=camVideo.videoWidth||camVideo.clientWidth,vh=camVideo.videoHeight||camVideo.clientHeight;if(!vw||!vh){showToast('Camera not ready yet.',true);return}camCanvas.width=vw;camCanvas.height=vh;const ctx=camCanvas.getContext('2d');ctx.drawImage(camVideo,0,0,vw,vh);const imgData=ctx.getImageData(0,0,vw,vh),d=imgData.data;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];d[i]=Math.max(0,Math.min(255,(r*.3+g*.6+b*.1)*.5));d[i+1]=Math.max(0,Math.min(255,(r*.2+g*.9+b*.2)));d[i+2]=Math.max(0,Math.min(255,(r*.1+g*.4+b*.7)*.4))}ctx.putImageData(imgData,0,0);camCanvas.toBlob(blob=>{lastCapturedBlob=blob;const url=URL.createObjectURL(blob);capturedImg.src=url;camPreviewWrap.classList.remove('hidden');showToast('Photo captured.')},'image/jpeg',.9)}
+  camStart.addEventListener('click',()=>{startCamera();haptic()});
+  camStop.addEventListener('click',()=>{stopCamera();haptic()});
+  camCapture.addEventListener('click',()=>{capturePhoto();haptic()});
+  retakeBtn.addEventListener('click',()=>{lastCapturedBlob=null;capturedImg.removeAttribute('src');camPreviewWrap.classList.add('hidden');haptic()});
+  async function toBase64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)})}
+  savePhotoBtn.addEventListener('click',async()=>{if(!lastCapturedBlob){showToast('No photo to save.',true);return}await openDB();const id='img_'+Date.now();await idbAdd('gallery',{id,createdAt:new Date().toISOString(),blob:await toBase64(lastCapturedBlob)});showToast('Saved to gallery.');haptic()});
+  attachToReportBtn.addEventListener('click',async()=>{if(!lastCapturedBlob){showToast('No photo to attach.',true);return}photoBlob=lastCapturedBlob;const previewURL=URL.createObjectURL(lastCapturedBlob);document.getElementById('photo-preview').innerHTML=`<img src="${previewURL}" class="w-full rounded-xl border border-phw-border" alt="Attachment preview">`;showView('report-sighting-section');closeMenu();showToast('Photo attached to report.');haptic()});
+
+  const agencyEndpointInput=document.getElementById('agency-endpoint'),unsentList=document.getElementById('unsent-list'),refreshBtn=document.getElementById('refresh-unsent'),submitSelectedBtn=document.getElementById('submit-selected'),markSentBtn=document.getElementById('mark-sent'),submitLog=document.getElementById('submit-log');
+  function logLine(t,e=false){const p=document.createElement('p');p.textContent=t;p.className=e?'text-risk-high':'';submitLog.appendChild(p);submitLog.scrollTop=submitLog.scrollHeight}
+  async function refreshUnsent(){await openDB();submitLog.innerHTML='';const reports=await idbGetAll('reports');const list=reports.filter(r=>['Ready','Error','Draft'].includes(r.status));if(!list.length){unsentList.innerHTML='<p class="text-sm text-phw-text-secondary">No unsent reports.</p>';return}unsentList.innerHTML=list.map(r=>{const chip=r.status==='Ready'?'bg-risk-low/20 text-risk-low':r.status==='Error'?'bg-risk-high/20 text-risk-high':'bg-phw-elev text-phw-text-secondary';return `<label class="flex items-start gap-3 p-3 border border-phw-border rounded-lg bg-phw-elev"><input type="checkbox" class="mt-1 report-select accent-phw-primary" value="${r.id}"><div class="flex-1"><div class="flex items-center justify-between"><span class="font-semibold">${r.title||'(No title)'}</span><span class="text-xs px-2 py-0.5 rounded-full ${chip}">${r.status}</span></div><div class="text-xs text-phw-text-secondary mt-1">ID: ${r.id}</div><div class="text-xs text-phw-text-secondary">Entity: ${r.entity} • Risk: ${r.risk} • ${r.datetime||''}</div></div></label>`}).join('');const prefs=getPrefs();agencyEndpointInput.value=agencyEndpointInput.value||prefs.endpoint||''}
+  refreshBtn.addEventListener('click',()=>{refreshUnsent();haptic()});
+
+  async function submitReports(ids,endpoint){for(const id of ids){try{const all=await idbGetAll('reports');const rpt=all.find(x=>x.id===id);if(!rpt){logLine(`Report ${id}: not found`,true);continue}const prefs=getPrefs();const payload={user:{name:prefs.name||null,email:prefs.email||null},report:rpt};const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!res.ok)throw new Error(`HTTP ${res.status}`);rpt.status='Sent';await idbPut('reports',rpt);logLine(`Report ${id}: sent successfully.`)}catch(err){const all=await idbGetAll('reports');const rpt=all.find(x=>x.id===id);if(rpt){rpt.status='Error';await idbPut('reports',rpt)}logLine(`Report ${id}: failed to send (${err.message})`,true)}}refreshUnsent()}
+  submitSelectedBtn.addEventListener('click',async()=>{const endpoint=agencyEndpointInput.value.trim()||getPrefs().endpoint||'';if(!endpoint){showToast('Please set an endpoint URL in Settings or here.',true);return}const ids=Array.from(document.querySelectorAll('.report-select:checked')).map(i=>i.value);if(!ids.length){showToast('Select at least one report.',true);return}showToast('Submitting...');await submitReports(ids,endpoint);haptic()});
+  markSentBtn.addEventListener('click',async()=>{await openDB();const ids=Array.from(document.querySelectorAll('.report-select:checked')).map(i=>i.value);if(!ids.length){showToast('Select at least one report.',true);return}const all=await idbGetAll('reports');for(const id of ids){const rpt=all.find(x=>x.id===id);if(rpt){rpt.status='Sent';await idbPut('reports',rpt)}}showToast('Marked as sent.');refreshUnsent();haptic()});
+
+  function getPrefs(){try{return JSON.parse(localStorage.getItem('phw:prefs'))||{}}catch{return {}}}
+  function setPrefs(p){localStorage.setItem('phw:prefs',JSON.stringify(p))}
+  const userNameInput=document.getElementById('user-name'),userEmailInput=document.getElementById('user-email'),settingsEndpoint=document.getElementById('settings-endpoint'),hapticsToggle=document.getElementById('haptics-toggle'),themeDark=document.getElementById('theme-dark'),themeLight=document.getElementById('theme-light'),exportBtn=document.getElementById('export-data'),clearBtn=document.getElementById('clear-data');
+
+  function loadSettingsUI(){const p=getPrefs();userNameInput.value=p.name||'';userEmailInput.value=p.email||'';settingsEndpoint.value=p.endpoint||'';hapticsToggle.checked=!!p.haptics;applyTheme(p.theme||'dark')}
+  function applyTheme(mode){if(mode==='light'){document.body.style.background='#f5f5fa';document.body.style.color='#0f0e19'}else{document.body.style.background='#0f0e19';document.body.style.color='#f0ebff'}const p=getPrefs();p.theme=mode;setPrefs(p)}
+  themeDark.addEventListener('click',()=>{applyTheme('dark');showToast('Dark theme enabled.');haptic()});
+  themeLight.addEventListener('click',()=>{applyTheme('light');showToast('Light theme enabled.');haptic()});
+  [userNameInput,userEmailInput,settingsEndpoint,hapticsToggle].forEach(el=>{el.addEventListener('input',()=>{const p=getPrefs();p.name=userNameInput.value.trim();p.email=userEmailInput.value.trim();p.endpoint=settingsEndpoint.value.trim();p.haptics=hapticsToggle.checked;setPrefs(p)})});
+
+  exportBtn.addEventListener('click',async()=>{await openDB();const data={exportedAt:new Date().toISOString(),prefs:getPrefs(),reports:await idbGetAll('reports'),gallery:await idbGetAll('gallery')};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='phw-export.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast('Data exported.');haptic()});
+  clearBtn.addEventListener('click',async()=>{if(!confirm('This will clear all local data (reports, gallery, prefs). Continue?'))return;if(db)db.close();await new Promise(res=>{const del=indexedDB.deleteDatabase(DB_NAME);del.onsuccess=res;del.onerror=res;del.onblocked=res});localStorage.removeItem('phw:prefs');db=null;await openDB();loadSettingsUI();showToast('Local data cleared.');haptic()});
+
+  let toastTimeout;function showToast(msg,error=false){let toast=document.getElementById('toast');if(!toast){toast=document.createElement('div');toast.id='toast';toast.className='fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg shadow-ios';document.body.appendChild(toast)}toast.textContent=msg;toast.className='fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg shadow-ios '+(error?'bg-risk-high text-white':'bg-phw-primary text-phw-bg');toast.style.opacity='1';clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>{toast.style.opacity='0'},2200)}
+
+  (async function init(){await openDB();loadSettingsUI();refreshUnsent()})();
+</script>
+</body>
+</html>
